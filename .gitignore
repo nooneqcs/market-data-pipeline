@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+*.day
+*.lc1
+*.lc5
+data/
