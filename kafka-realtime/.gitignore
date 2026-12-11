@@ -1,0 +1,6 @@
+ctp_to_kafka
+*.bak
+*.log
+__pycache__/
+*.pyc
+flow_md/
