@@ -48,10 +48,12 @@ public:
 
     void OnRtnDepthMarketData(CThostFtdcDepthMarketDataField* d) override {
         if (!d) return;
-        char buf[256];
+        char buf[512];
         int n = std::snprintf(buf, sizeof buf,
-            "{\"InstrumentID\":\"%s\",\"LastPrice\":%.2f,\"BidPrice1\":%.2f}",
-            d->InstrumentID, d->LastPrice, d->BidPrice1);
+            "{\"InstrumentID\":\"%s\",\"ActionDay\":\"%s\",\"TradingDay\":\"%s\",\"UpdateTime\":\"%s\",\"UpdateMillisec\":%d,"
+            "\"LastPrice\":%.2f,\"BidPrice1\":%.2f}",
+            d->InstrumentID, d->ActionDay, d->TradingDay, d->UpdateTime, d->UpdateMillisec,
+            d->LastPrice, d->BidPrice1);
         rd_kafka_producev(g_rk, RD_KAFKA_V_TOPIC("market_ticks"),
             RD_KAFKA_V_VALUE(buf, (size_t)n),
             RD_KAFKA_V_MSGFLAGS(RD_KAFKA_MSG_F_COPY), RD_KAFKA_V_END);
