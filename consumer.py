@@ -78,6 +78,8 @@ try:
             continue
         if len(buf) >= 100 or time.time() - last_flush >= 1.0:
             flush()
+except KeyboardInterrupt:
+    print("bye, shutting down")
 finally:
     flush()
     try:

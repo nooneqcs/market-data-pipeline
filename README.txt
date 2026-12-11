@@ -60,12 +60,15 @@ kafka-pipeline  (SimNow CTP -> Kafka -> Redis / ClickHouse)
   docker exec kafka-pipeline-kafka-1 /opt/kafka/bin/kafka-consumer-groups.sh \
       --bootstrap-server localhost:9092 --describe --group ch_live
 
-六、实测(2026-12-11 日盘)
-  单分区吞吐      约 21 条/秒(13~14 合约, 09:00 开盘后)
-  消费端          单进程追平无积压(LAG 稳定 0~12)
+六、实测(2026-12-11 上午盘 09:00-11:30)
+  落库总量        184024 行(13 个合约；au2705 已订阅但当天无成交)
+  时间范围        2026-12-11 08:59:00 ~ 11:30:00
+  平均吞吐        约 20.4 条/秒(184024 行 / 9000 秒，单分区)
+  消费端          单进程追平无积压(LAG 稳定 0~几十)
   ClickHouse      1 秒攒批，库内 max(ts) 落后实时约 1 秒(设计如此)
   Redis           逐条实时写，毫秒级
-  2 分 46 秒       累计 3480 行
+  重复行          39 行(0.02%)，at-least-once 重启重放所致
+  分区            20261211(按交易日)
 
 七、踩过的坑
   1. stdout 重定向到文件是全缓冲，日志看不见。C++ 用 stdbuf -oL -eL，Python 用 -u。
