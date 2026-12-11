@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.native
+*.lc5
+by_month/
+*.log
+*.bak
+*.bak2
+*.bak3
+*_done*.txt
